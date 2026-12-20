@@ -2,6 +2,10 @@
 using ClinicManagement;
 using Clinics_Management_System.Contexts;
 using Clinics_Management_System.Profiles;
+using Clinics_Management_System.Repositories.Classes;
+using Clinics_Management_System.Repositories.Interfaces;
+using Clinics_Management_System.Services.Classes;
+using Clinics_Management_System.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Clinics_Management_System
@@ -29,10 +33,10 @@ namespace Clinics_Management_System
             });
 
             #region Repositories
-
+            builder.Services.AddScoped(typeof(IGenericRepository<>) ,typeof(GenericRepository<>));
             #endregion
             #region Services
-
+            builder.Services.AddScoped<IClinicService,ClinicService>();
             #endregion
 
 
