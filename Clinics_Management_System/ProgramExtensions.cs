@@ -1,6 +1,7 @@
 ﻿using Clinics_Management_System.Contexts;
 using ClinicManagement.DataSeeding;
 using Microsoft.EntityFrameworkCore;
+using Clinics_Management_System.DataSeeding;
 
 namespace ClinicManagement
 {
@@ -21,6 +22,7 @@ namespace ClinicManagement
 
             var filesPath = Path.Combine(app.Environment.ContentRootPath, "DataSeeding", "Files");
             await ClinicDataSeeder.SeedAsync(dbContext, filesPath,logger);
+            await DoctorDataSeeder.SeedAsync(dbContext, filesPath,logger);
 
         }
     }

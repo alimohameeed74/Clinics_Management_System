@@ -1,0 +1,122 @@
+[
+  {
+    "fullName": "Ahmed Mohamed",
+    "email": "ahmed.mohamed@clinic.com",
+    "title": "Consultant",
+    "phone": "01010000001",
+    "yearOfExperience": 18,
+    "clinicId": 1
+  },
+  {
+    "fullName": "Omar Hassan",
+    "email": "omar.hassan@clinic.com",
+    "title": "Specialist",
+    "phone": "01010000002",
+    "yearOfExperience": 9,
+    "clinicId": 1
+  },
+  {
+    "fullName": "Khaled Ali",
+    "email": "khaled.ali@clinic.com",
+    "title": "Resident",
+    "phone": "01010000003",
+    "yearOfExperience": 2,
+    "clinicId": 1
+  },
+  {
+    "fullName": "Mona Ibrahim",
+    "email": "mona.ibrahim@clinic.com",
+    "title": "Consultant",
+    "phone": "01010000004",
+    "yearOfExperience": 15,
+    "clinicId": 2
+  },
+  {
+    "fullName": "Salma Ahmed",
+    "email": "salma.ahmed@clinic.com",
+    "title": "Specialist",
+    "phone": "01010000005",
+    "yearOfExperience": 7,
+    "clinicId": 2
+  },
+  {
+    "fullName": "Nour Mahmoud",
+    "email": "nour.mahmoud@clinic.com",
+    "title": "Resident",
+    "phone": "01010000006",
+    "yearOfExperience": 1,
+    "clinicId": 2
+  },
+  {
+    "fullName": "Youssef Samir",
+    "email": "youssef.samir@clinic.com",
+    "title": "Consultant",
+    "phone": "01010000007",
+    "yearOfExperience": 20,
+    "clinicId": 3
+  },
+  {
+    "fullName": "Mostafa Adel",
+    "email": "mostafa.adel@clinic.com",
+    "title": "Specialist",
+    "phone": "01010000008",
+    "yearOfExperience": 8,
+    "clinicId": 3
+  },
+  {
+    "fullName": "Hany Fawzy",
+    "email": "hany.fawzy@clinic.com",
+    "title": "Resident",
+    "phone": "01010000009",
+    "yearOfExperience": 2,
+    "clinicId": 3
+  },
+  {
+    "fullName": "Mahmoud Tarek",
+    "email": "mahmoud.tarek@clinic.com",
+    "title": "Consultant",
+    "phone": "01010000010",
+    "yearOfExperience": 17,
+    "clinicId": 4
+  },
+  {
+    "fullName": "Amr Nabil",
+    "email": "amr.nabil@clinic.com",
+    "title": "Specialist",
+    "phone": "01010000011",
+    "yearOfExperience": 10,
+    "clinicId": 4
+  },
+  {
+    "fullName": "Karim Wael",
+    "email": "karim.wael@clinic.com",
+    "title": "Resident",
+    "phone": "01010000012",
+    "yearOfExperience": 3,
+    "clinicId": 4
+  },
+  {
+    "fullName": "Sherif Hossam",
+    "email": "sherif.hossam@clinic.com",
+    "title": "Consultant",
+    "phone": "01010000013",
+    "yearOfExperience": 16,
+    "clinicId": 5
+  },
+  {
+    "fullName": "Tamer Ashraf",
+    "email": "tamer.ashraf@clinic.com",
+    "title": "Specialist",
+    "phone": "01010000014",
+    "yearOfExperience": 8,
+    "clinicId": 5
+  },
+  {
+    "fullName": "Fady George",
+    "email": "fady.george@clinic.com",
+    "title": "Resident",
+    "phone": "01010000015",
+    "yearOfExperience": 2,
+    "clinicId": 5
+  }
+]

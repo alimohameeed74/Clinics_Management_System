@@ -7,6 +7,7 @@ using Clinics_Management_System.Repositories.Interfaces;
 using Clinics_Management_System.Services.Classes;
 using Clinics_Management_System.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace Clinics_Management_System
 {
@@ -18,7 +19,13 @@ namespace Clinics_Management_System
 
             // Add services to the container.
 
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.Converters.Add(
+                    new JsonStringEnumConverter()
+                );
+            });
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
@@ -34,9 +41,11 @@ namespace Clinics_Management_System
 
             #region Repositories
             builder.Services.AddScoped(typeof(IGenericRepository<>) ,typeof(GenericRepository<>));
+            builder.Services.AddScoped<IDoctorRepository ,DoctorRepository>();
             #endregion
             #region Services
             builder.Services.AddScoped<IClinicService,ClinicService>();
+            builder.Services.AddScoped<IDoctorService,DoctorService>();
             #endregion
 
 

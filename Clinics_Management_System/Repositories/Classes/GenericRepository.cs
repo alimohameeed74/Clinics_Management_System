@@ -9,7 +9,7 @@ namespace Clinics_Management_System.Repositories.Classes
     {
         protected readonly AppDbContext _dbContext;
 
-        private readonly DbSet<T> _set;
+        protected readonly DbSet<T> _set;
         public GenericRepository(AppDbContext dbContext)
         {
             _dbContext = dbContext;
