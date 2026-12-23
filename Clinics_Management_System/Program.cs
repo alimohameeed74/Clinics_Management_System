@@ -1,6 +1,7 @@
 
 using ClinicManagement;
 using Clinics_Management_System.Contexts;
+using Clinics_Management_System.Exceptions;
 using Clinics_Management_System.Profiles;
 using Clinics_Management_System.Repositories.Classes;
 using Clinics_Management_System.Repositories.Interfaces;
@@ -23,7 +24,10 @@ namespace Clinics_Management_System
             .AddJsonOptions(options =>
             {
                 options.JsonSerializerOptions.Converters.Add(
-                    new JsonStringEnumConverter()
+                    new JsonStringEnumConverter(
+                        namingPolicy:null,
+                        allowIntegerValues:false
+                        )
                 );
             });
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -46,13 +50,17 @@ namespace Clinics_Management_System
             #region Services
             builder.Services.AddScoped<IClinicService,ClinicService>();
             builder.Services.AddScoped<IDoctorService,DoctorService>();
+            builder.Services.AddScoped<IPatientService,PatientService>();
             #endregion
+
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
 
 
             var app = builder.Build();
             await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
+            app.UseExceptionHandler();
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();

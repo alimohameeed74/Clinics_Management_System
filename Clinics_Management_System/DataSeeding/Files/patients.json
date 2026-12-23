@@ -1,0 +1,58 @@
+[
+  {
+    "FullName": "Ahmed Mohamed",
+    "Email": "ahmed.mohamed@gmail.com",
+    "Phone": "01012345678",
+    "Gender": "Male",
+    "DateOfBirth": "1995-05-12"
+  },
+  {
+    "FullName": "Mona Ahmed",
+    "Email": "mona.ahmed@gmail.com",
+    "Phone": "01112345678",
+    "Gender": "Female",
+    "DateOfBirth": "1998-09-20"
+  },
+  {
+    "FullName": "Omar Hassan",
+    "Email": "omar.hassan@gmail.com",
+    "Phone": "01212345678",
+    "Gender": "Male",
+    "DateOfBirth": "2000-03-15"
+  },
+  {
+    "FullName": "Sara Mahmoud",
+    "Email": "sara.mahmoud@gmail.com",
+    "Phone": "01512345678",
+    "Gender": "Female",
+    "DateOfBirth": "1992-11-08"
+  },
+  {
+    "FullName": "Mostafa Ali",
+    "Email": null,
+    "Phone": "01098765432",
+    "Gender": "Male",
+    "DateOfBirth": "1987-07-25"
+  },
+  {
+    "FullName": "Nour Khaled",
+    "Email": "nour.khaled@gmail.com",
+    "Phone": "01198765432",
+    "Gender": "Female",
+    "DateOfBirth": "2002-01-10"
+  },
+  {
+    "FullName": "Youssef Adel",
+    "Email": "youssef.adel@gmail.com",
+    "Phone": "01298765432",
+    "Gender": "Male",
+    "DateOfBirth": "1990-06-18"
+  },
+  {
+    "FullName": "Farah Samir",
+    "Email": "farah.samir@gmail.com",
+    "Phone": "01598765432",
+    "Gender": "Female",
+    "DateOfBirth": "1996-12-03"
+  }
+]

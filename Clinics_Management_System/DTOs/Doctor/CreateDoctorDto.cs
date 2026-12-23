@@ -10,6 +10,8 @@ namespace Clinics_Management_System.DTOs.Doctor
         public string Email { get; set; } = null!;
         [EnumDataType(typeof(DoctorTitle))]
         public DoctorTitle Title { get; set; }
+
+        [RegularExpression(@"^\d{11}$", ErrorMessage = "Phone must be exactly 11 digits")]
         public string Phone { get; set; } = null!;
         [Range(0,80)]
         public int YearOfExperience { get; set; }

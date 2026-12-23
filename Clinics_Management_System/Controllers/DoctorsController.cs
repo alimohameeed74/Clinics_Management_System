@@ -58,6 +58,8 @@ namespace Clinics_Management_System.Controllers
         [HttpPut("{id:int}")]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Update(int id, UpdateDoctorDto dto , CancellationToken ct)
         {
             var result = await _doctorService.UpdateAsync(id, dto, ct);
