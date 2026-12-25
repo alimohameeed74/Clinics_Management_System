@@ -50,13 +50,16 @@ namespace Clinics_Management_System.Services.Classes
 
         public async Task<bool> UpdateAsync(int id, UpdatePatientDto dto, CancellationToken ct = default)
         {
-            if(await _patientRepository.AnyAsync(p => p.Phone == dto.Phone && p.Id != id))
+
+            var patient = await _patientRepository.GetByIdAsync(id, ct);
+            if (patient is null) return false;
+
+            if (await _patientRepository.AnyAsync(p => p.Phone == dto.Phone && p.Id != id))
             {
                 throw new ConflictException($"Can not update patient with duplicated phone : {dto.Phone}");
             }
 
-            var patient = await _patientRepository.GetByIdAsync(id, ct);
-            if (patient is null) return false;
+
 
             _mapper.Map(dto, patient);
             return await _patientRepository.UpdateAsync(patient, ct) > 0;

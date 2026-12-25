@@ -8,7 +8,6 @@ namespace Clinics_Management_System.Configurations
     {
         public void Configure(EntityTypeBuilder<Clinic> builder)
         {
-            builder.Property(b => b.CreatedAt).HasDefaultValueSql("GETDATE()");
             builder.Property(b => b.Name).IsRequired().HasMaxLength(100);
             builder.HasIndex(b => b.Name).IsUnique();
             builder.Property(b => b.Speciality).IsRequired().HasMaxLength(100);

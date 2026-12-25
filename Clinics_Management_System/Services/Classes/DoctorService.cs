@@ -67,6 +67,10 @@ namespace Clinics_Management_System.Services.Classes
 
         public async Task<bool> UpdateAsync(int id, UpdateDoctorDto dto, CancellationToken ct = default)
         {
+            var doctor = await _doctorRepository.GetByIdAsync(id, ct);
+            if (doctor is null) return false;
+
+
             if (!await _clinicRepository.AnyAsync(c => c.Id == dto.ClinicId))
             {
                 throw new NotFoundException("clinic not found");
@@ -85,8 +89,7 @@ namespace Clinics_Management_System.Services.Classes
 
 
 
-            var doctor = await _doctorRepository.GetByIdAsync(id, ct);
-            if (doctor is null) return false;
+      
             _mapper.Map(dto,doctor);
             return await _doctorRepository.UpdateAsync(doctor, ct) > 0;
         }

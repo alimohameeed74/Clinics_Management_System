@@ -7,6 +7,10 @@ using Clinics_Management_System.Repositories.Classes;
 using Clinics_Management_System.Repositories.Interfaces;
 using Clinics_Management_System.Services.Classes;
 using Clinics_Management_System.Services.Interfaces;
+using Clinics_Management_System.Validators.Clinics;
+using Clinics_Management_System.Validators.Doctors;
+using Clinics_Management_System.Validators.Patients;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 
@@ -52,6 +56,12 @@ namespace Clinics_Management_System
             builder.Services.AddScoped<IDoctorService,DoctorService>();
             builder.Services.AddScoped<IPatientService,PatientService>();
             #endregion
+            #region Validators
+            builder.Services.AddValidatorsFromAssemblyContaining<CreateClinicDtoValidator>();
+            builder.Services.AddValidatorsFromAssemblyContaining<CreateDoctorDtoValidator>();
+            builder.Services.AddValidatorsFromAssemblyContaining<CreatePatientDtoValidator>();
+            #endregion
+
 
             builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
 
