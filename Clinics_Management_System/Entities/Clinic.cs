@@ -7,6 +7,6 @@
         public string Location { get; set; } = null!;
         public string Phone { get; set; } = null!;
         public bool IsActive { get; set; } = true;
-        public IEnumerable<Doctor> Doctors { get; set; } = new HashSet<Doctor>();
+        public ICollection<Doctor> Doctors { get; set; } = new HashSet<Doctor>();
     }
 }

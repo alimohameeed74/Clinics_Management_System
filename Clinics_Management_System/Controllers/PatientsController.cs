@@ -1,4 +1,5 @@
-﻿using Clinics_Management_System.DTOs.Doctor;
+﻿using Clinics_Management_System.DTOs.Appointment;
+using Clinics_Management_System.DTOs.Doctor;
 using Clinics_Management_System.DTOs.Patient;
 using Clinics_Management_System.Services.Interfaces;
 using FluentValidation;
@@ -11,14 +12,17 @@ namespace Clinics_Management_System.Controllers
     public class PatientsController : ApiBaseController
     {
         private readonly IPatientService _patientService;
+        private readonly IAppointmentService _appointmentService;
         private readonly IValidator<CreatePatientDto> _createValidator;
         private readonly IValidator<UpdatePatientDto> _updateValidator;
 
         public PatientsController(IPatientService patientService,
+            IAppointmentService appointmentService,
             IValidator<CreatePatientDto> createValidator,
             IValidator<UpdatePatientDto> updateValidator)
         {
             _patientService = patientService;
+            _appointmentService = appointmentService;
             _createValidator = createValidator;
             _updateValidator = updateValidator;
         }
@@ -83,6 +87,15 @@ namespace Clinics_Management_System.Controllers
 
             var result = await _patientService.UpdateAsync(id, dto , ct);
             return result ? NoContent() : NotFound();
+        }
+
+        [HttpGet("{id:int}/appointments")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<IEnumerable<AppointmentDto>>> GellAllAppointments(int id, CancellationToken ct)
+        {
+            var appointments = await _appointmentService.GetByPatientIdAsync(id, ct);
+            return Ok(appointments);
         }
     }
 }

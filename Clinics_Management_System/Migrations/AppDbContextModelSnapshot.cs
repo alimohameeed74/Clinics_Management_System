@@ -22,6 +22,47 @@ namespace Clinics_Management_System.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Clinics_Management_System.Entities.Appointment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AppointmentStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EndTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PatientId");
+
+                    b.HasIndex("DoctorId", "StartTime");
+
+                    b.ToTable("Appointments", t =>
+                        {
+                            t.HasCheckConstraint("CK_AppointmentStatus_Values", "AppointmentStatus in ('Scheduled','Completed','Cancelled','NoShow')");
+
+                            t.HasCheckConstraint("CK_StartTime_EndTime", "EndTime > StartTime");
+                        });
+                });
+
             modelBuilder.Entity("Clinics_Management_System.Entities.Clinic", b =>
                 {
                     b.Property<int>("Id")
@@ -164,6 +205,25 @@ namespace Clinics_Management_System.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Clinics_Management_System.Entities.Appointment", b =>
+                {
+                    b.HasOne("Clinics_Management_System.Entities.Doctor", "Doctor")
+                        .WithMany("Appointments")
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinics_Management_System.Entities.Patient", "Patient")
+                        .WithMany("Appointments")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Doctor");
+
+                    b.Navigation("Patient");
+                });
+
             modelBuilder.Entity("Clinics_Management_System.Entities.Doctor", b =>
                 {
                     b.HasOne("Clinics_Management_System.Entities.Clinic", "Clinic")
@@ -178,6 +238,16 @@ namespace Clinics_Management_System.Migrations
             modelBuilder.Entity("Clinics_Management_System.Entities.Clinic", b =>
                 {
                     b.Navigation("Doctors");
+                });
+
+            modelBuilder.Entity("Clinics_Management_System.Entities.Doctor", b =>
+                {
+                    b.Navigation("Appointments");
+                });
+
+            modelBuilder.Entity("Clinics_Management_System.Entities.Patient", b =>
+                {
+                    b.Navigation("Appointments");
                 });
 #pragma warning restore 612, 618
         }

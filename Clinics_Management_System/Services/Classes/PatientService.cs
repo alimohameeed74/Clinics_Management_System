@@ -11,11 +11,15 @@ namespace Clinics_Management_System.Services.Classes
     {
         private readonly IGenericRepository<Patient> _patientRepository;
         private readonly IMapper _mapper;
+        private readonly IAppointmentRepository _appointmentRepository;
 
-        public PatientService(IGenericRepository<Patient> patientRepository, IMapper mapper)
+        public PatientService(IGenericRepository<Patient> patientRepository,
+            IMapper mapper,
+            IAppointmentRepository appointmentRepository)
         {
             _patientRepository = patientRepository;
             _mapper = mapper;
+            _appointmentRepository = appointmentRepository;
         }
         public async Task<PatientDto> AddAsync(CreatePatientDto dto, CancellationToken ct = default)
         {
@@ -33,6 +37,10 @@ namespace Clinics_Management_System.Services.Classes
         {
             var patient = await _patientRepository.GetByIdAsync(id,ct);
             if (patient is null) return false;
+            if(await _appointmentRepository.AnyAsync(a=> a.PatientId == id, ct))
+            {
+                throw new ConflictException("Cannot delete this patient because they have existing appointments.");
+            }
             return await _patientRepository.DeleteAsync(patient, ct) > 0;
         }
 

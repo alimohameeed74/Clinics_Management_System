@@ -2,6 +2,7 @@
 using Clinics_Management_System.DTOs.Doctor;
 using Clinics_Management_System.Entities;
 using Clinics_Management_System.Exceptions;
+using Clinics_Management_System.Repositories.Classes;
 using Clinics_Management_System.Repositories.Interfaces;
 using Clinics_Management_System.Services.Interfaces;
 
@@ -12,24 +13,35 @@ namespace Clinics_Management_System.Services.Classes
         private readonly IDoctorRepository _doctorRepository;
         private readonly IGenericRepository<Clinic> _clinicRepository;
         private readonly IMapper _mapper;
+        private readonly IAppointmentRepository _appointmentRepository;
 
         public DoctorService(IDoctorRepository doctorRepository,
             IGenericRepository<Clinic> clinicRepository, 
-            IMapper mapper)
+            IMapper mapper,
+            IAppointmentRepository appointmentRepository)
         {
             _doctorRepository = doctorRepository;
             _clinicRepository = clinicRepository;
             _mapper = mapper;
+            _appointmentRepository = appointmentRepository;
         }
         public async Task<DoctorDto> AddAsync(CreateDoctorDto dto, CancellationToken ct = default)
         {
-            if(!await _clinicRepository.AnyAsync(c => c.Id == dto.ClinicId))
+            var clinic = await _clinicRepository.GetByIdAsync(dto.ClinicId, ct);
+            if(clinic is null)
             {
-                throw new NotFoundException("clinic not found");
+                throw new BadRequestException($"clinic with id: {dto.ClinicId} is not found");
             }
-            
+
+            if (!clinic.IsActive)
+            {
+                throw new ConflictException($"clinic with id: {dto.ClinicId} is not active");
+
+            }
+
+
             // check for phone and email
-            if(await _doctorRepository.AnyAsync(d=> d.Email == dto.Email , ct))
+            if (await _doctorRepository.AnyAsync(d=> d.Email == dto.Email , ct))
             {
                 throw new ConflictException($"Can not create doctor with duplicated email : {dto.Email}");
 
@@ -49,6 +61,11 @@ namespace Clinics_Management_System.Services.Classes
         {
             var doctor = await _doctorRepository.GetByIdAsync(id, ct);
             if (doctor is null) return false;
+
+            if (await _appointmentRepository.AnyAsync(a => a.DoctorId == id, ct))
+            {
+                throw new ConflictException("Cannot delete this doctor because they have existing appointments.");
+            }
             return await _doctorRepository.DeleteAsync(doctor, ct) > 0;
 
         }

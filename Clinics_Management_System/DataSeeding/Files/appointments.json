@@ -1,0 +1,142 @@
+[
+    {
+        "DoctorId": 1,
+        "PatientId": 1,
+        "StartTime": "2026-12-20T09:00:00",
+        "EndTime": "2026-12-20T09:30:00",
+        "AppointmentStatus": "Completed"
+    },
+    {
+        "DoctorId": 2,
+        "PatientId": 2,
+        "StartTime": "2026-12-20T10:00:00",
+        "EndTime": "2026-12-20T10:30:00",
+        "AppointmentStatus": "NoShow"
+    },
+    {
+        "DoctorId": 3,
+        "PatientId": 3,
+        "StartTime": "2026-12-21T11:00:00",
+        "EndTime": "2026-12-21T11:30:00",
+        "AppointmentStatus": "Completed"
+    },
+    {
+        "DoctorId": 4,
+        "PatientId": 4,
+        "StartTime": "2026-12-21T12:00:00",
+        "EndTime": "2026-12-21T12:30:00",
+        "AppointmentStatus": "Cancelled"
+    },
+    {
+        "DoctorId": 5,
+        "PatientId": 5,
+        "StartTime": "2026-12-22T09:30:00",
+        "EndTime": "2026-12-22T10:00:00",
+        "AppointmentStatus": "Completed"
+    },
+    {
+        "DoctorId": 6,
+        "PatientId": 6,
+        "StartTime": "2026-12-22T10:30:00",
+        "EndTime": "2026-12-22T11:00:00",
+        "AppointmentStatus": "Completed"
+    },
+    {
+        "DoctorId": 7,
+        "PatientId": 7,
+        "StartTime": "2026-12-23T13:00:00",
+        "EndTime": "2026-12-23T13:30:00",
+        "AppointmentStatus": "NoShow"
+    },
+    {
+        "DoctorId": 8,
+        "PatientId": 8,
+        "StartTime": "2026-12-23T14:00:00",
+        "EndTime": "2026-12-23T14:30:00",
+        "AppointmentStatus": "Completed"
+    },
+    {
+        "DoctorId": 9,
+        "PatientId": 9,
+        "StartTime": "2026-12-24T09:00:00",
+        "EndTime": "2026-12-24T09:30:00",
+        "AppointmentStatus": "Completed"
+    },
+    {
+        "DoctorId": 10,
+        "PatientId": 1002,
+        "StartTime": "2026-12-24T10:00:00",
+        "EndTime": "2026-12-24T10:30:00",
+        "AppointmentStatus": "Cancelled"
+    },
+    {
+        "DoctorId": 11,
+        "PatientId": 1,
+        "StartTime": "2026-12-28T09:00:00",
+        "EndTime": "2026-12-28T09:30:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 12,
+        "PatientId": 2,
+        "StartTime": "2026-12-28T10:00:00",
+        "EndTime": "2026-12-28T10:30:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 13,
+        "PatientId": 3,
+        "StartTime": "2026-12-28T11:00:00",
+        "EndTime": "2026-12-28T11:30:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 14,
+        "PatientId": 4,
+        "StartTime": "2026-12-29T09:30:00",
+        "EndTime": "2026-12-29T10:00:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 1003,
+        "PatientId": 5,
+        "StartTime": "2026-12-29T10:30:00",
+        "EndTime": "2026-12-29T11:00:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 2003,
+        "PatientId": 6,
+        "StartTime": "2026-12-29T11:30:00",
+        "EndTime": "2026-12-29T12:00:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 4002,
+        "PatientId": 7,
+        "StartTime": "2026-12-30T12:00:00",
+        "EndTime": "2026-12-30T12:30:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 4003,
+        "PatientId": 8,
+        "StartTime": "2026-12-30T13:00:00",
+        "EndTime": "2026-12-30T13:30:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 4004,
+        "PatientId": 9,
+        "StartTime": "2026-12-30T14:00:00",
+        "EndTime": "2026-12-30T14:30:00",
+        "AppointmentStatus": "Scheduled"
+    },
+    {
+        "DoctorId": 1,
+        "PatientId": 2002,
+        "StartTime": "2026-12-31T09:00:00",
+        "EndTime": "2026-12-31T09:30:00",
+        "AppointmentStatus": "Scheduled"
+    }
+]

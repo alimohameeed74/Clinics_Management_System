@@ -30,6 +30,12 @@ namespace ClinicManagement.DataSeeding
                 dbContext.Patients.AddRange(patients);
                 logger.LogInformation($"Seeded {patients.Count} patients");
             }
+            if (!await dbContext.Appointments.AnyAsync(ct))
+            {
+                var appointments = LoadFromJson<Appointment>(filesPath, "appointments.json");
+                dbContext.Appointments.AddRange(appointments);
+                logger.LogInformation($"Seeded {appointments.Count} appointments");
+            }
             if (dbContext.ChangeTracker.HasChanges())
                 await dbContext.SaveChangesAsync(ct);
         }

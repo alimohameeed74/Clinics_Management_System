@@ -7,6 +7,7 @@ using Clinics_Management_System.Repositories.Classes;
 using Clinics_Management_System.Repositories.Interfaces;
 using Clinics_Management_System.Services.Classes;
 using Clinics_Management_System.Services.Interfaces;
+using Clinics_Management_System.Validators.Appointments;
 using Clinics_Management_System.Validators.Clinics;
 using Clinics_Management_System.Validators.Doctors;
 using Clinics_Management_System.Validators.Patients;
@@ -50,16 +51,19 @@ namespace Clinics_Management_System
             #region Repositories
             builder.Services.AddScoped(typeof(IGenericRepository<>) ,typeof(GenericRepository<>));
             builder.Services.AddScoped<IDoctorRepository ,DoctorRepository>();
+            builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             #endregion
             #region Services
             builder.Services.AddScoped<IClinicService,ClinicService>();
             builder.Services.AddScoped<IDoctorService,DoctorService>();
             builder.Services.AddScoped<IPatientService,PatientService>();
+            builder.Services.AddScoped<IAppointmentService,AppointmentService>();
             #endregion
             #region Validators
             builder.Services.AddValidatorsFromAssemblyContaining<CreateClinicDtoValidator>();
             builder.Services.AddValidatorsFromAssemblyContaining<CreateDoctorDtoValidator>();
             builder.Services.AddValidatorsFromAssemblyContaining<CreatePatientDtoValidator>();
+            builder.Services.AddValidatorsFromAssemblyContaining<CreateAppointmentDtoValidator>();
             #endregion
 
 

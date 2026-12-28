@@ -10,5 +10,6 @@ namespace Clinics_Management_System.Entities
         public Gender Gender { get; set; }
         public DateOnly DateOfBirth { get; set; }
 
+        public ICollection<Appointment> Appointments { get; set; } = new HashSet<Appointment>();
     }
 }

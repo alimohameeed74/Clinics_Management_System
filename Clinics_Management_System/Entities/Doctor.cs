@@ -11,5 +11,7 @@ namespace Clinics_Management_System.Entities
         public int YearOfExperience { get; set; }
         public int ClinicId { get; set; }
         public Clinic Clinic { get; set; } = null!;
+
+        public ICollection<Appointment> Appointments { get; set; } = new HashSet<Appointment>();
     }
 }
