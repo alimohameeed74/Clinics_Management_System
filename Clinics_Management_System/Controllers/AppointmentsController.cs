@@ -48,6 +48,18 @@ namespace Clinics_Management_System.Controllers
             return result ? NoContent() : NotFound();
         }
 
+
+        [HttpPost("{id:int}/complete")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+
+        public async Task<IActionResult> Complete(int id, CancellationToken ct)
+        {
+            var result = await _appointmentService.CompleteAsync(id, ct);
+            return result ? NoContent() : NotFound();
+        }
+
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ValidationProblemDetails),StatusCodes.Status400BadRequest)]

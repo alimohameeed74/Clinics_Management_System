@@ -13,17 +13,20 @@ namespace Clinics_Management_System.Services.Classes
         private readonly IDoctorRepository _doctorRepository;
         private readonly IGenericRepository<Patient> _patientRepository;
         private readonly IAppointmentRepository _appointmentRepository;
+        private readonly IHolidayService _holidayService;
 
         public AppointmentService(
             IMapper mapper,
             IDoctorRepository doctorRepository,
             IGenericRepository<Patient> patientRepository,
-            IAppointmentRepository appointmentRepository)
+            IAppointmentRepository appointmentRepository,
+            IHolidayService holidayService)
         {
             _mapper = mapper;
             _doctorRepository = doctorRepository;
             _patientRepository = patientRepository;
             _appointmentRepository = appointmentRepository;
+            _holidayService = holidayService;
         }
         public async Task<AppointmentDto> AddAsync(CreateAppointmentDto dto, CancellationToken ct = default)
         {
@@ -46,6 +49,10 @@ namespace Clinics_Management_System.Services.Classes
             if (!doctor.Clinic.IsActive)
             {
                 throw new ConflictException($"Clinic with name : {doctor.Clinic.Name} is not active");
+            }
+
+            if(await _holidayService.IsPublicHoliday(DateOnly.FromDateTime(dto.StartTime), ct)){
+                throw new ConflictException("The clinic is closed on public holidays");
             }
 
             //Doctor must be free in this time slot
@@ -90,6 +97,25 @@ namespace Clinics_Management_System.Services.Classes
             return result;
 
            
+        }
+
+        public async Task<bool> CompleteAsync(int id, CancellationToken ct = default)
+        {
+            var appointment = await _appointmentRepository.GetByIdAsync(id, ct);
+            if (appointment is null) return false;
+
+            if(appointment.AppointmentStatus != Entities.Enums.AppointmentStatus.Scheduled)
+            {
+                throw new ConflictException($"The appointment is already {appointment.AppointmentStatus} and can not be completed");
+            }
+            if (appointment.StartTime > DateTime.Now)
+            {
+                throw new ConflictException("The appointment has not started yet and cannot be completed");
+            }
+
+            appointment.AppointmentStatus = Entities.Enums.AppointmentStatus.Completed;
+            var result = await _appointmentRepository.UpdateAsync(appointment, ct) > 0;
+            return result;
         }
 
         public async Task<IEnumerable<AppointmentDto>> GetAllWithDetailsAsyncBySearch(AppointmentSearchQueryParams queryParams, CancellationToken ct = default)

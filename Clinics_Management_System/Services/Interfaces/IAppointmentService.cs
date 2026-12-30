@@ -8,6 +8,7 @@ namespace Clinics_Management_System.Services.Interfaces
         Task<IEnumerable<AppointmentDto>> GetAllWithDetailsAsyncBySearch(AppointmentSearchQueryParams queryParams,CancellationToken ct = default);
         Task<AppointmentDto> AddAsync(CreateAppointmentDto dto, CancellationToken ct = default);
         Task<bool> CancelAsync(int id, CancellationToken ct = default);
+        Task<bool> CompleteAsync(int id, CancellationToken ct = default);
 
         Task<IEnumerable<AppointmentDto>> GetByPatientIdAsync(int patientId, CancellationToken ct = default);
     }

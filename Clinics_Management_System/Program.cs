@@ -7,12 +7,14 @@ using Clinics_Management_System.Repositories.Classes;
 using Clinics_Management_System.Repositories.Interfaces;
 using Clinics_Management_System.Services.Classes;
 using Clinics_Management_System.Services.Interfaces;
+using Clinics_Management_System.Settings;
 using Clinics_Management_System.Validators.Appointments;
 using Clinics_Management_System.Validators.Clinics;
 using Clinics_Management_System.Validators.Doctors;
 using Clinics_Management_System.Validators.Patients;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using System.Text.Json.Serialization;
 
 namespace Clinics_Management_System
@@ -64,6 +66,21 @@ namespace Clinics_Management_System
             builder.Services.AddValidatorsFromAssemblyContaining<CreateDoctorDtoValidator>();
             builder.Services.AddValidatorsFromAssemblyContaining<CreatePatientDtoValidator>();
             builder.Services.AddValidatorsFromAssemblyContaining<CreateAppointmentDtoValidator>();
+            #endregion
+            #region Public Holidays
+            builder.Services.AddHttpClient<IHolidayService, HolidayService>((sp, client) =>
+            {
+                var settings = sp.GetRequiredService<IOptions<HolidayApiSettings>>().Value;
+
+                //Set the base address for all requests happens for this client
+                client.BaseAddress = new Uri(settings.BaseUrl);
+
+                client.Timeout = TimeSpan.FromSeconds(5);
+            });
+            #endregion
+            #region HttpClient
+            builder.Services.Configure<HolidayApiSettings>(builder.Configuration.GetSection("HolidayApi"));
+
             #endregion
 
 

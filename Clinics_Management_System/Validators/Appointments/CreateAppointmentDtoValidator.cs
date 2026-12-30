@@ -15,7 +15,7 @@ namespace Clinics_Management_System.Validators.Appointments
                 .GreaterThan(0)
                 .WithMessage("Patient ID must be greater than 0.");
             RuleFor(a => a.StartTime)
-                .GreaterThan(_ =>DateTime.Now)
+                .GreaterThan(_ =>DateTime.UtcNow)
                 .WithMessage($"The appointment must start in the future");
 
             RuleFor(a => a.Duration)
