@@ -2,6 +2,7 @@
 using Clinics_Management_System.Services.Interfaces;
 using Clinics_Management_System.Settings;
 using Microsoft.Extensions.Options;
+using System.Text.Json;
 
 namespace Clinics_Management_System.Services.Classes
 {
@@ -31,7 +32,7 @@ namespace Clinics_Management_System.Services.Classes
                 return holidays.Any(h => h.Date == date && (h.HolidayTypes?.Contains("Public") ?? true));
             }
 
-            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
             {
                 return false;
             }
